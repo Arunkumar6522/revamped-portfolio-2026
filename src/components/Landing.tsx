@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useIsakAnimations } from "@/hooks/useIsakAnimations";
 import Image from "next/image";
+import { BLUR_DATA_URL } from "@/utils/placeholder";
 
 type Demo = {
   href: string;
@@ -102,7 +103,7 @@ export function Landing() {
                   <div className="demo-box" key={d.href}>
                     <div className="thumbs">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <Image src={d.thumb} width={572} height={358} alt={d.title} />
+                      <Image src={d.thumb} width={572} height={358} alt={d.title} placeholder="blur" blurDataURL={BLUR_DATA_URL} />
                       <div className="action-demo">
                         {d.darkHref && d.lightHref ? (
                           <>

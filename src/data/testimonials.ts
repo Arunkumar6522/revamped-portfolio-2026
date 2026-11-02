@@ -7,22 +7,21 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    text: "Working with Arun was seamless. The DataOps workflow and AI UI modules came out clean, intuitive, and easy for enterprise teams to adopt.",
-    authorName: "Product Lead",
-    authorRole: "Edge Platform Team",
-    image: "/assets/images/section/tes-1.jpg",
-  },
-  {
-    text: "Arun redesigned our enterprise HRMS interfaces with exceptional clarity. His Figma prototypes and Auto Layout systems made engineering handoff smooth.",
-    authorName: "Engineering Manager",
-    authorRole: "Company Connect",
-    image: "/assets/images/section/tes-2.jpg",
-  },
-  {
-    text: "Arun's attention to detail in accessible design, user flows, and role-based permissions gave our product a strong competitive edge.",
-    authorName: "Design Lead",
+    text: "A talented designer who truly understands user needs. Their work on our product interfaces significantly improved user engagement and satisfaction.",
+    authorName: "Team Lead",
     authorRole: "Sunware Technologies",
-    image: "/assets/images/section/tes-3.jpg",
+    image: "/assets/images/section/tes-1.svg",
+  },
+  {
+    text: "Exceptional at bridging the gap between design and development. Their technical background makes collaboration seamless and delivery efficient.",
+    authorName: "Project Manager",
+    authorRole: "Sunware Technologies",
+    image: "/assets/images/section/tes-2.svg",
+  },
+  {
+    text: "From intern to Product Designer — their growth has been remarkable. A dedicated professional who consistently delivers quality work.",
+    authorName: "Senior Developer",
+    authorRole: "Sunware Technologies",
+    image: "/assets/images/section/tes-3.svg",
   },
 ];
-

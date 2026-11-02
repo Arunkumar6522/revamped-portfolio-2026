@@ -9,26 +9,37 @@ type UserSidebarProps = {
 export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
     const showMetaLeft = variant !== "v2";
     const dotIsInline = variant === "v2";
+    
+    const textShadow = "0 2px 4px rgba(0,0,0,0.8), 0 4px 8px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.9)";
+    
     return (
         <div className="sidebar-user">
             <div className="wrap">
                 <div className="user-image">
-                    <div className="image">
-      
-                          {/* <Image
-                           width={468}
-                            height={856}
-                            src="/assets/images/avatar/avatar.png"
-                            alt="Avatar"
-                             priority
-                          /> */}
-                      
+                    <div className="image" style={{ position: "relative" }}>
                         <img
-                            width={468}
-                            height={856}
-                            src="/assets/images/avatar/avatar.png"
-                            alt="Avatar"
-          
+                            src="/assets/images/avatar/arun-kumar.png"
+                            alt={`${profile.name} - ${profile.duty}`}
+                            style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                                objectPosition: "center 15%",
+                                imageRendering: "auto",
+                            }}
+                        />
+                        {/* Dark gradient overlay for text visibility */}
+                        <div 
+                            style={{
+                                position: "absolute",
+                                bottom: 0,
+                                left: 0,
+                                right: 0,
+                                height: "80%",
+                                background: "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.5) 60%, transparent 100%)",
+                                pointerEvents: "none",
+                                zIndex: 2,
+                            }}
                         />
                     </div>
               
@@ -62,54 +73,29 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                 <ul className="tf-social-icon-2 user-social d-grid">
                     {profile.socials.map((s) => (
                         <li key={s.label}>
-                            <a href={s.href} aria-label={s.label}>
+                            <a href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
                                 <i className={`icon ${s.icon}`} />
                             </a>
                         </li>
                     ))}
-                    <li>
-                        <a href="#" aria-label="Threads">
-                            <svg
-                                width="20"
-                                height="20"
-                                viewBox="0 0 20 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <g opacity="0.72">
-                                    <path
-                                        opacity="0.2"
-                                        d="M1.51502 11.2356L1.55752 4.87313C1.56502 3.72125 2.37065 2.73375 3.48252 2.51375L9.6269 1.29563C11.1031 1.00313 12.4738 2.15813 12.4638 3.6875L12.4213 10.0513C12.4131 11.2025 11.6075 12.1894 10.4956 12.41L4.35127 13.6281C2.87502 13.9206 1.50502 12.7656 1.51502 11.2356Z"
-                                        fill="black"
-                                    />
-                                    <path
-                                        opacity="0.5"
-                                        d="M4.52563 13.7744L4.56813 7.41062C4.575 6.25999 5.38125 5.27312 6.49313 5.05249L12.6375 3.83499C14.1138 3.54249 15.4844 4.69749 15.4744 6.22687L15.4319 12.5906C15.4244 13.7419 14.6188 14.7287 13.5069 14.9494L7.3625 16.1675C5.88625 16.46 4.51563 15.305 4.52563 13.7756V13.7744Z"
-                                        fill="black"
-                                    />
-                                    <path
-                                        opacity="0.8"
-                                        d="M7.53625 16.3125L7.57875 9.94875C7.58625 8.79687 8.39187 7.81062 9.50375 7.59L15.6481 6.37187C17.1244 6.07937 18.495 7.23437 18.485 8.76375L18.4425 15.1275C18.435 16.2794 17.6294 17.2662 16.5175 17.4862L10.3731 18.7044C8.89687 18.9969 7.52625 17.8419 7.53625 16.3125Z"
-                                        fill="black"
-                                    />
-                                </g>
-                            </svg>
-                        </a>
-                    </li>
                 </ul>
-                <div className="user-info">
+                <div className="user-info" style={{ zIndex: 3 }}>
                     <p
                         className={
                             dotIsInline
-                                ? "avaiable-dot text-body-3 text-white-72 fw-medium"
+                                ? "avaiable-dot text-body-3 fw-medium"
                                 : "avaiable-dot text-body-3 fw-medium d-sm-none"
                         }
+                        style={{ color: "#ffffff", textShadow }}
                     >
                         <span className="dot" />
                         <span>Available for Work</span>
                     </p>
-                    <h5 className="greeting letter-space--2 text-white animationtext clip">
-                        Hey, I’m{" "}
+                    <h5 
+                        className="greeting letter-space--2 animationtext clip" 
+                        style={{ color: "#ffffff", textShadow }}
+                    >
+                        Hi, I'm {profile.shortName}{" "}
                         <span className="cd-words-wrapper">
                             {profile.rotatingNames.map((name, i) => (
                                 <span
@@ -121,23 +107,31 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                             ))}
                         </span>
                     </h5>
-                    <p className="introduce text-white-56 letter-space--05 text-body-3">
+                    <p 
+                        className="introduce letter-space--05 text-body-3" 
+                        style={{ color: "#ffffff", textShadow }}
+                    >
                         {profile.introBio}
                     </p>
-                    <div className="br-line" />
+                    <div className="br-line" style={{ backgroundColor: "rgba(255,255,255,0.2)" }} />
                     <div className="action-group">
-                        <a href="#" className="tf-btn-action">
+                        <a href="#contact" className="tf-btn-action">
                             <span className="ic-wrap">
                                 <i className="icon icon-arrow-right-top" />
                             </span>
                             <span className="text text-body-3 letter-space--05 fw-medium">
-                                Let’s talk
+                                Let's talk
                             </span>
                             <span className="ic-wrap">
                                 <i className="icon icon-arrow-right-top" />
                             </span>
                         </a>
-                        <a href="#" className="action-down">
+                        <a 
+                            href="/assets/Arun-Kumar-Resume.pdf" 
+                            download="Arun-Kumar-K-UIUX-Resume.pdf"
+                            className="action-down" 
+                            style={{ color: "#ffffff", textShadow }}
+                        >
                             <i className="icon icon-download" />
                             <span className="text-body-3">Download CV</span>
                         </a>

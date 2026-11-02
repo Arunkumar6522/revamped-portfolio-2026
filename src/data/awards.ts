@@ -6,8 +6,7 @@ export type Award = {
 };
 
 export const awards: Award[] = [
-  { name: "Figma Essential for UI and UX", publisher: "Udemy", year: 2025, image: "/assets/images/section/award-1.jpg" },
-  { name: "Principles of UX/UI Design", publisher: "Coursera", year: 2023, image: "/assets/images/section/award-2.jpg" },
-  { name: "Diploma in Multimedia & Animations", publisher: "TCSS", year: 2012, image: "/assets/images/section/award-3.jpg" },
+  { name: "UI/UX Design Certification", publisher: "Google", year: 2024, image: "/assets/images/section/award-1.svg" },
+  { name: "Visual Design Specialization", publisher: "CalArts", year: 2023, image: "/assets/images/section/award-2.svg" },
+  { name: "Interaction Design Foundation", publisher: "IDF", year: 2023, image: "/assets/images/section/award-3.svg" },
 ];
-

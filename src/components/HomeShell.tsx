@@ -14,6 +14,7 @@ import { IntroV3 } from "./sections/IntroV3";
 import { About } from "./sections/About";
 import { AboutV2 } from "./sections/AboutV2";
 import { Education } from "./sections/Education";
+import { Experience } from "./sections/Experience";
 import { Work } from "./sections/Work";
 import { Services } from "./sections/Services";
 import { Tech } from "./sections/Tech";
@@ -118,6 +119,7 @@ export function HomeShell({
                                 <div className="wrap-container">
                                     <IntroComponent />
                                     <AboutComponent />
+                                    <Experience />
                                     <Education />
                                     <Work />
                                     <Services />

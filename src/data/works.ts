@@ -10,24 +10,33 @@ export type Work = {
 
 export const works: Work[] = [
   {
-    title: "Edge Platform",
+    title: "Sunware Brand Identity",
     description:
-      "Designed DataOps workflows for pipeline monitoring, debugging, and analytics with dashboards, AI-assisted authoring, and seamless OT-to-cloud connector flows (OPC-UA, Modbus, MQTT, REST).",
-    year: "2024 - Present",
-    role: "Associate UI/UX Designer",
-    tags: ["DataOps UX", "AI Authoring", "RBAC Permissions", "Figma Prototyping"],
-    image: "/assets/images/section/work-1.jpg",
-    logo: "/assets/images/logo/logo-2.svg",
+      "Complete brand identity redesign for Sunware Technologies. Developed new visual language, logo system, brand guidelines, and marketing collateral that unified the company's digital presence.",
+    year: "2024",
+    role: "Brand Designer",
+    tags: ["Brand Identity", "Logo Design", "Guidelines", "Visual System"],
+    image: "/assets/images/section/work-1.svg",
+    logo: "/assets/images/logo/sunware.png",
   },
   {
-    title: "Company Connect",
+    title: "Healthcare Dashboard UI",
     description:
-      "Researched pain points across HR onboarding, approvals, and document workflows. Designed role-driven permission interfaces and reusable Figma component patterns to streamline enterprise HRMS operations.",
+      "Designed a comprehensive healthcare management dashboard. Created intuitive interfaces for patient tracking, appointment scheduling, and medical records with accessibility-first approach.",
     year: "2024",
-    role: "Associate UI/UX Designer",
-    tags: ["Enterprise HRMS", "User Research", "Wireframing", "Component Systems"],
-    image: "/assets/images/section/work-2.jpg",
-    logo: "/assets/images/logo/logo-2.svg",
+    role: "UI/UX Designer",
+    tags: ["UI Design", "Dashboard", "Healthcare", "Accessibility"],
+    image: "/assets/images/section/work-2.svg",
+    logo: "/assets/images/logo/sunware.png",
+  },
+  {
+    title: "E-commerce Mobile App",
+    description:
+      "End-to-end mobile app design for a retail client. From user research and wireframes to high-fidelity prototypes and design system documentation.",
+    year: "2023",
+    role: "Product Designer",
+    tags: ["Mobile App", "E-commerce", "Prototyping", "Design System"],
+    image: "/assets/images/section/work-3.svg",
+    logo: "/assets/images/logo/sunware.png",
   },
 ];
-
