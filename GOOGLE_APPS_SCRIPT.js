@@ -1,5 +1,5 @@
 /**
- * Google Apps Script for Portfolio Contact Form
+ * Google Apps Script for Portfolio Contact Form & Resume Downloads
  * 
  * SETUP INSTRUCTIONS:
  * 1. Go to https://script.google.com
@@ -20,7 +20,8 @@
  * E: Company
  * F: Budget
  * G: Message
- * H: Status (for your tracking)
+ * H: Source (Contact Form / Resume Download)
+ * I: Status (for your tracking)
  */
 
 // Replace with your Google Sheet ID (from the URL)
@@ -47,7 +48,7 @@ function doPost(e) {
     if (!sheet) {
       sheet = spreadsheet.insertSheet(SHEET_NAME);
       // Add headers
-      sheet.getRange(1, 1, 1, 8).setValues([[
+      sheet.getRange(1, 1, 1, 9).setValues([[
         'Timestamp',
         'Name', 
         'Email',
@@ -55,10 +56,11 @@ function doPost(e) {
         'Company',
         'Budget',
         'Message',
+        'Source',
         'Status'
       ]]);
       // Format header row
-      sheet.getRange(1, 1, 1, 8)
+      sheet.getRange(1, 1, 1, 9)
         .setFontWeight('bold')
         .setBackground('#4285f4')
         .setFontColor('#ffffff');
@@ -72,7 +74,8 @@ function doPost(e) {
       sheet.setColumnWidth(5, 150); // Company
       sheet.setColumnWidth(6, 120); // Budget
       sheet.setColumnWidth(7, 300); // Message
-      sheet.setColumnWidth(8, 100); // Status
+      sheet.setColumnWidth(8, 120); // Source
+      sheet.setColumnWidth(9, 100); // Status
     }
     
     // Format timestamp
@@ -89,6 +92,7 @@ function doPost(e) {
       data.company || '',
       data.budget || '',
       data.message || '',
+      data.source || 'Contact Form',
       'New' // Default status
     ]);
     
