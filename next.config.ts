@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Trailing slashes for consistent URLs
-  trailingSlash: false,
-  
-  // Image optimization settings
+  // Standard Next.js config for Netlify
   images: {
-    formats: ["image/webp", "image/avif"],
+    unoptimized: true,
   },
 };
 
