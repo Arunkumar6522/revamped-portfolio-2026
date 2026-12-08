@@ -24,7 +24,7 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                     <div className="user-image">
                         <div className="image" style={{ position: "relative" }}>
                             <img
-                                src="/assets/images/avatar/arun-kumar.png"
+                                src="/assets/images/avatar/herosection.png"
                                 alt={`${profile.name} - ${profile.duty}`}
                                 style={{
                                     width: "100%",
@@ -69,11 +69,12 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                         )}
                     </div>
                     <div className="user-logo d-none d-lg-block">
-                        <ImageSwitch
-                            light="/assets/images/logo/logo.svg"
-                            dark="/assets/images/logo/logo-2.svg"
-                            width={40}
-                            height={40}
+                        <img 
+                            src="/assets/images/avatar/Curly-Haired Man Purple Badge.png"
+                            alt="artarun logo"
+                            width={60}
+                            height={60}
+                            style={{ borderRadius: "50%" }}
                         />
                     </div>
                     <ul className="tf-social-icon-2 user-social d-grid">

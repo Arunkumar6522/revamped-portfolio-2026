@@ -1,4 +1,3 @@
-import { ImageSwitch } from "@/components/ImageSwitch";
 import { profile } from "@/data/profile";
 
 export function Footer() {
@@ -29,11 +28,12 @@ export function Footer() {
         </div>
         <a href="#" className="f-logo effectFade fadeZoom" aria-label="artarun logo - go to top">
           <div className="logo">
-            <ImageSwitch
-              light="/assets/images/logo/logo.svg"
-              dark="/assets/images/logo/logo-2.svg"
-              width={32}
-              height={32}
+            <img 
+              src="/assets/images/avatar/Curly-Haired Man Purple Badge.png"
+              alt="artarun logo"
+              width={48}
+              height={48}
+              style={{ borderRadius: "50%" }}
             />
           </div>
         </a>
