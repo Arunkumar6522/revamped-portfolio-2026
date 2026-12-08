@@ -27,13 +27,7 @@ export function Contact() {
     };
 
     try {
-      const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || "";
-      
-      if (!SCRIPT_URL) {
-        setSubmitted(true);
-        setLoading(false);
-        return;
-      }
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL-ztx9Uq7LKRjWji58NflMEmrlPWtLdMTPQ5FH4KeMFx4oRwNQFnqucYLzYqFJDoG/exec";
 
       await fetch(SCRIPT_URL, {
         method: "POST",

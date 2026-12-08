@@ -148,16 +148,14 @@ export function ResumeDownloadModal({ isOpen, onClose }: ResumeDownloadModalProp
 
         try {
             // Send to Google Sheets via Apps Script
-            const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || "";
+            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL-ztx9Uq7LKRjWji58NflMEmrlPWtLdMTPQ5FH4KeMFx4oRwNQFnqucYLzYqFJDoG/exec";
             
-            if (SCRIPT_URL) {
-                await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(data),
-                });
-            }
+            await fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data),
+            });
 
             setSubmitted(true);
             
