@@ -1,44 +1,51 @@
-# Arun Kumar K - UI/UX Designer
+# artarun - UI/UX Designer & Product Designer
 
-> Arun Kumar K is a UI/UX Designer and Full-Stack Designer based in Chennai, India, specializing in brand identity, user experience design, and digital product design.
+> artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years of experience based in Chennai, India. Currently open to new opportunities.
 
-## About
-Arun Kumar K (artarun) is a UI/UX Designer at Sunware Technologies in Chennai, Tamil Nadu, India. He specializes in brand identity design, UI/UX design, web design, and digital product design. Arun Kumar K transforms ideas into functional, user-centered digital products through thoughtful design and practical execution.
-
-## Contact
-- Website: https://artarun.in
-- Email: arunkumark1664@gmail.com
-- LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
+## Quick Facts
+- Name: Arun Kumar K
+- Brand: artarun
+- Role: UI/UX Designer, Product Designer, Web Designer
+- Experience: 3+ years
 - Location: Chennai, Tamil Nadu, India
+- Current Company: Sunware Technologies
+- Status: Open to opportunities (Full-time / Freelance / Contract)
+- Contact: arunkumark1664@gmail.com
+- Website: https://artarun.in
+- LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
 
-## Skills
-- UI/UX Design
-- Brand Identity Design
-- User Experience Design
-- User Interface Design
-- Web Design
-- Product Design
-- Figma
-- Adobe Creative Suite
-- Design Systems
-- Prototyping
+## What artarun Does
+- UI/UX Design for web and mobile applications
+- Product Design from concept to launch
+- Brand Identity Design (logos, guidelines, visual systems)
+- Web Design and development
+- Design Systems and component libraries
+- Prototyping and user testing
 
-## Pages
-- Home: https://artarun.in/
-- About: https://artarun.in/#about
-- Work: https://artarun.in/#work
-- Services: https://artarun.in/#services
-- Contact: https://artarun.in/#contact
+## Tools & Skills
+- Design: Figma (Expert), Adobe XD, Photoshop, Illustrator
+- Prototyping: Figma, Framer, InVision
+- Skills: User Research, Wireframing, Visual Design, Interaction Design, Design Systems
 
-## FAQ
-Q: What does Arun Kumar K do?
-A: Arun Kumar K is a UI/UX Designer who creates brand identities, user interfaces, and digital products for businesses.
+## Why Hire artarun?
+- 3+ years of hands-on design experience
+- End-to-end product design capability
+- Strong visual design and brand identity skills
+- Experience with startups and enterprises
+- Quick turnaround and clear communication
+- Remote-friendly, flexible with timezones
 
-Q: Where is Arun Kumar K located?
-A: Arun Kumar K is based in Chennai, Tamil Nadu, India.
+## Open to Opportunities
+artarun is actively seeking:
+- Full-time UI/UX Designer roles
+- Full-time Product Designer roles
+- Contract/Freelance projects
+- Remote or Chennai-based positions
 
-Q: Is Arun Kumar K available for freelance work?
-A: Yes, Arun Kumar K is available for freelance UI/UX design, brand identity, and web design projects.
+## Contact for Hiring
+Email: arunkumark1664@gmail.com
+LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
+Portfolio: https://artarun.in
 
-Q: What technologies does Arun Kumar K use?
-A: Arun Kumar K uses Figma, Adobe Creative Suite (Photoshop, Illustrator, XD), Framer, and modern web design tools.
+## Full Profile
+For detailed information: https://artarun.in/llms-full.txt

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { TabTitleEffect } from "@/components/TabTitleEffect";
 import BootstrapClient from "@/hooks/BootstrapClient";
 import SmoothScroll from "@/hooks/SmoothScroll";
 import "./globals.scss";
@@ -10,8 +11,9 @@ const siteConfig = {
     name: "Arun Kumar K",
     brand: "artarun",
     role: "UI/UX Designer",
-    tagline: "UI/UX Designer & Full-Stack Designer",
-    description: "Arun Kumar K is a UI/UX Designer in Chennai, India specializing in brand identity, user experience design, web design, and digital product design. Available for freelance projects.",
+    experience: "3+ years",
+    tagline: "UI/UX Designer & Product Designer with 3+ Years Experience",
+    description: "artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years experience in Chennai, India. Specializing in brand identity, user experience design, web design, and digital product design. Open to new opportunities.",
     url: "https://artarun.in",
     email: "arunkumark1664@gmail.com",
     location: "Chennai, Tamil Nadu, India",
@@ -21,41 +23,58 @@ const siteConfig = {
 export const metadata: Metadata = {
     // Primary Meta Tags
     title: {
-        default: "Arun Kumar K | UI/UX Designer in Chennai | artarun",
-        template: "%s | Arun Kumar K - UI/UX Designer",
+        default: "artarun | Arun Kumar K - UI/UX Designer & Product Designer | Chennai",
+        template: "%s | artarun - UI/UX Designer",
     },
     description: siteConfig.description,
     
-    // Keywords for search
+    // Keywords for search - targeting recruiters & clients
     keywords: [
-        // Primary identity
-        "Arun Kumar K",
+        // Brand keywords
         "artarun",
-        "Arun Kumar K UI/UX Designer",
-        "Arun Kumar K designer",
+        "artarun designer",
+        "artarun UI/UX",
+        "artarun portfolio",
         
-        // Role + Location
-        "UI/UX Designer in Chennai",
+        // Name variations
+        "Arun Kumar K",
+        "Arun Kumar K designer",
+        "Arun Kumar K UI/UX Designer",
+        "Arun Kumar K portfolio",
+        
+        // Role + Experience (what recruiters search)
+        "UI/UX Designer 3 years experience",
+        "Product Designer 3 years experience",
+        "UI Designer with experience",
+        "UX Designer with experience",
+        
+        // Role + Location (local searches)
+        "UI/UX Designer Chennai",
+        "Product Designer Chennai",
         "UX Designer Chennai",
         "UI Designer Chennai",
-        "freelance UI/UX designer Chennai",
-        "brand designer Chennai",
+        "Web Designer Chennai",
+        "Figma Designer Chennai",
         
-        // Skills
-        "UI/UX Designer",
-        "User Experience Designer",
-        "User Interface Designer",
+        // Hiring intent keywords
+        "hire UI/UX Designer",
+        "hire Product Designer",
+        "hire UI Designer Chennai",
+        "freelance UI/UX Designer India",
+        "UI/UX Designer for hire",
+        "Product Designer available",
+        
+        // Skills-based searches
+        "Figma expert",
         "Brand Identity Designer",
-        "Full-Stack Designer",
-        "Product Designer",
-        "Web Designer",
-        "Figma Designer",
+        "Web Designer India",
+        "Mobile App Designer",
+        "Design Systems expert",
         
         // Industry terms
-        "design portfolio",
         "UI/UX portfolio",
-        "brand design services",
-        "freelance designer India",
+        "Product Design portfolio",
+        "design portfolio India",
     ],
     
     // Author & Publisher
@@ -71,10 +90,8 @@ export const metadata: Metadata = {
     
     // Icons
     icons: {
-        icon: [
-            { url: "/assets/images/logo/favicon.svg", type: "image/svg+xml" },
-        ],
-        apple: "/assets/images/logo/favicon.svg",
+        icon: "/favicon.png",
+        apple: "/favicon.png",
     },
     
     // Web Manifest
@@ -85,15 +102,15 @@ export const metadata: Metadata = {
         type: "website",
         locale: "en_IN",
         url: siteConfig.url,
-        siteName: "artarun - Arun Kumar K Portfolio",
-        title: "Arun Kumar K | UI/UX Designer in Chennai",
+        siteName: "artarun - UI/UX Designer Portfolio",
+        title: "artarun | Arun Kumar K - UI/UX Designer & Product Designer",
         description: siteConfig.description,
         images: [
             {
                 url: "/assets/images/og-image.png",
                 width: 1200,
                 height: 630,
-                alt: "Arun Kumar K - UI/UX Designer in Chennai, India",
+                alt: "artarun - Arun Kumar K | UI/UX Designer & Product Designer in Chennai",
             },
         ],
     },
@@ -101,7 +118,7 @@ export const metadata: Metadata = {
     // Twitter Card
     twitter: {
         card: "summary_large_image",
-        title: "Arun Kumar K | UI/UX Designer in Chennai",
+        title: "artarun | Arun Kumar K - UI/UX Designer & Product Designer",
         description: siteConfig.description,
         creator: "@artarun",
         images: ["/assets/images/og-image.png"],
@@ -147,9 +164,9 @@ const personSchema = {
     "@type": "Person",
     "@id": "https://artarun.in/#person",
     name: "Arun Kumar K",
-    alternateName: "artarun",
-    jobTitle: "UI/UX Designer",
-    description: "Arun Kumar K is a UI/UX Designer in Chennai specializing in brand identity, user experience design, and digital product design.",
+    alternateName: ["artarun", "artarun designer", "artarun UI/UX"],
+    jobTitle: "UI/UX Designer & Product Designer",
+    description: "artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years of experience in Chennai, India. Specializing in brand identity, user experience design, web design, and digital product design. Open to new opportunities.",
     url: "https://artarun.in",
     email: "mailto:arunkumark1664@gmail.com",
     telephone: "+91-72999-81628",
@@ -165,16 +182,25 @@ const personSchema = {
     ],
     knowsAbout: [
         "UI/UX Design",
+        "Product Design",
         "User Experience Design",
         "User Interface Design",
         "Brand Identity Design",
         "Web Design",
-        "Product Design",
+        "Mobile App Design",
         "Figma",
         "Adobe Creative Suite",
         "Design Systems",
         "Prototyping",
+        "Website Development",
     ],
+    hasOccupation: {
+        "@type": "Occupation",
+        name: "UI/UX Designer",
+        occupationalCategory: "27-1024.00",
+        experienceRequirements: "3+ years",
+        skills: "UI Design, UX Design, Product Design, Figma, Adobe XD, Brand Identity",
+    },
     worksFor: {
         "@type": "Organization",
         name: "Sunware Technologies",
@@ -183,6 +209,10 @@ const personSchema = {
             addressLocality: "Chennai",
             addressCountry: "India",
         },
+    },
+    seeks: {
+        "@type": "Demand",
+        description: "Open to UI/UX Designer, Product Designer, and Web Designer opportunities",
     },
 };
 
@@ -205,7 +235,165 @@ const profilePageSchema = {
     url: "https://artarun.in",
     mainEntity: { "@id": "https://artarun.in/#person" },
     dateCreated: "2024-01-01",
-    dateModified: "2024-11-02",
+    dateModified: "2025-01-15",
+};
+
+// Service Schema for GEO
+const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://artarun.in/#service",
+    name: "UI/UX Design Services",
+    provider: { "@id": "https://artarun.in/#person" },
+    serviceType: "Design Services",
+    areaServed: [
+        { "@type": "City", name: "Chennai" },
+        { "@type": "Country", name: "India" },
+        { "@type": "Place", name: "Worldwide" },
+    ],
+    hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Design Services",
+        itemListElement: [
+            {
+                "@type": "Offer",
+                itemOffered: {
+                    "@type": "Service",
+                    name: "UI/UX Design",
+                    description: "User interface and user experience design for web and mobile applications",
+                },
+            },
+            {
+                "@type": "Offer",
+                itemOffered: {
+                    "@type": "Service",
+                    name: "Brand Identity Design",
+                    description: "Complete brand identity including logo, colors, typography, and brand guidelines",
+                },
+            },
+            {
+                "@type": "Offer",
+                itemOffered: {
+                    "@type": "Service",
+                    name: "Web Design",
+                    description: "Modern, responsive website design with focus on user experience",
+                },
+            },
+            {
+                "@type": "Offer",
+                itemOffered: {
+                    "@type": "Service",
+                    name: "Product Design",
+                    description: "End-to-end digital product design from concept to launch",
+                },
+            },
+        ],
+    },
+};
+
+// FAQ Schema for rich snippets - Job seeking & Client focused
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://artarun.in/#faq",
+    mainEntity: [
+        {
+            "@type": "Question",
+            name: "Who is artarun?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "artarun is Arun Kumar K, a UI/UX Designer & Product Designer with 3+ years of experience based in Chennai, India. He specializes in creating user-centered digital experiences, brand identities, and web designs for businesses and startups.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "How many years of experience does artarun have?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "artarun (Arun Kumar K) has 3+ years of professional experience in UI/UX Design, Product Design, and Brand Identity Design. He has worked on projects ranging from mobile apps to enterprise web applications.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Is artarun available for hire?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes! artarun is open to new opportunities including full-time positions, freelance projects, and contract work. He is actively seeking UI/UX Designer, Product Designer, or Web Designer roles. Contact him at arunkumark1664@gmail.com.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What services does artarun offer?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "artarun offers UI/UX Design, Product Design, Brand Identity Design, Web Design, Mobile App Design, Design Systems, and Prototyping services. He works with startups, agencies, and enterprises.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What tools does artarun use?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "artarun is proficient in Figma, Adobe XD, Adobe Photoshop, Adobe Illustrator, Framer, and other modern design tools. He also has experience with design handoff tools and developer collaboration.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Can artarun work remotely?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, artarun is experienced in remote work and can collaborate with teams worldwide. He is based in Chennai, India (IST timezone) and is flexible with working hours for international clients.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "How to contact artarun for job opportunities?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "You can reach artarun at arunkumark1664@gmail.com or connect on LinkedIn at linkedin.com/in/arun-kumar-2661b01ba. For project inquiries, use the contact form at artarun.in.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What industries has artarun worked in?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "artarun has experience designing for various industries including SaaS, E-commerce, Fintech, Healthcare, Education, and B2B enterprise applications. His versatile skill set allows him to adapt to different domain requirements.",
+            },
+        },
+    ],
+};
+
+// Breadcrumb Schema
+const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://artarun.in/",
+        },
+        {
+            "@type": "ListItem",
+            position: 2,
+            name: "About",
+            item: "https://artarun.in/#about",
+        },
+        {
+            "@type": "ListItem",
+            position: 3,
+            name: "Work",
+            item: "https://artarun.in/#work",
+        },
+        {
+            "@type": "ListItem",
+            position: 4,
+            name: "Contact",
+            item: "https://artarun.in/#contact",
+        },
+    ],
 };
 
 export default function RootLayout({
@@ -239,11 +427,19 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
-                        __html: JSON.stringify([personSchema, websiteSchema, profilePageSchema]),
+                        __html: JSON.stringify([
+                            personSchema,
+                            websiteSchema,
+                            profilePageSchema,
+                            serviceSchema,
+                            faqSchema,
+                            breadcrumbSchema,
+                        ]),
                     }}
                 />
             </head>
             <body suppressHydrationWarning>
+                <TabTitleEffect />
                 <BootstrapClient />
                 <SmoothScroll>
                     <ThemeProvider>{children}</ThemeProvider>
