@@ -1,12 +1,15 @@
 {
-  "name": "my-app",
+  "name": "revamped-portfolio-2026",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pages:build": "npx @cloudflare/next-on-pages",
+    "pages:deploy": "npm run pages:build && wrangler pages deploy .vercel/output/static",
+    "pages:preview": "npm run pages:build && wrangler pages dev .vercel/output/static"
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
@@ -21,11 +24,13 @@
     "swiper": "^12.1.4"
   },
   "devDependencies": {
+    "@cloudflare/next-on-pages": "^1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^3"
   }
 }
