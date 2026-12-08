@@ -216,6 +216,21 @@ export default function RootLayout({
     return (
         <html lang="en-IN" suppressHydrationWarning>
             <head>
+                {/* Google Tag Manager */}
+                <script
+                    async
+                    src="https://www.googletagmanager.com/gtm.js?id=GTM-N9KGP642"
+                />
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                            window.dataLayer = window.dataLayer || [];
+                            function gtag(){dataLayer.push(arguments);}
+                            gtag('js', new Date());
+                        `,
+                    }}
+                />
+                
                 {/* Preconnect to important origins */}
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
