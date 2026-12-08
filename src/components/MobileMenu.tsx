@@ -15,11 +15,17 @@ export function MobileMenu() {
   return (
     <>
       <div className="action-open-mobile d-lg-none">
-        <div className="tf-btn-icon style-2" onClick={toggle}>
+        <button 
+          className="tf-btn-icon style-2" 
+          onClick={toggle}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          type="button"
+        >
           <div className={`btn-mobile-menu${open ? " close" : ""}`}>
             <span />
           </div>
-        </div>
+        </button>
         <div className={`nav-mobile-list${open ? " open" : ""}`}>
           <ul className="nav-mobile-item">
             {navItems.map((item, i) => (
@@ -36,7 +42,13 @@ export function MobileMenu() {
           </ul>
         </div>
       </div>
-      <div className={`overlay-pop${open ? " open" : ""}`} onClick={toggle} />
+      <div 
+        className={`overlay-pop${open ? " open" : ""}`} 
+        onClick={toggle}
+        role="button"
+        aria-label="Close navigation menu"
+        tabIndex={open ? 0 : -1}
+      />
     </>
   );
 }

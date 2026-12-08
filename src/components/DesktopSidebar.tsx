@@ -25,9 +25,14 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
   return (
     <div className={`sidebar-tools ${positionClass}`}>
       <div className="nav-top">
-        <div className={`tf-btn-icon toggle-switch-mode${mounted && theme === "dark" ? " active" : ""}`} onClick={handleToggle}>
+        <button 
+          className={`tf-btn-icon toggle-switch-mode${mounted && theme === "dark" ? " active" : ""}`} 
+          onClick={handleToggle}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          type="button"
+        >
           <i className="icon icon-light" />
-        </div>
+        </button>
       </div>
       <ul className="nav-list">
         {navItems.map((item, i) => (
@@ -40,7 +45,7 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
         ))}
       </ul>
       <div className="nav-bottom">
-        <a href="#" className="tf-btn-icon go-top" onClick={goTop}>
+        <a href="#" className="tf-btn-icon go-top" onClick={goTop} aria-label="Go to top">
           <i className="icon icon-arrow-top" />
         </a>
       </div>

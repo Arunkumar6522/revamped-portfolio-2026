@@ -1,51 +1,37 @@
-# artarun - UI/UX Designer & Product Designer
+# artarun
 
-> artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years of experience based in Chennai, India. Currently open to new opportunities.
+> artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years of experience based in Chennai, India. Specializing in brand identity, user experience design, web design, and digital product design. Currently open to new opportunities.
 
-## Quick Facts
+Base URL: https://artarun.in/
+
 - Name: Arun Kumar K
 - Brand: artarun
 - Role: UI/UX Designer, Product Designer, Web Designer
 - Experience: 3+ years
 - Location: Chennai, Tamil Nadu, India
-- Current Company: Sunware Technologies
 - Status: Open to opportunities (Full-time / Freelance / Contract)
-- Contact: arunkumark1664@gmail.com
-- Website: https://artarun.in
+- Email: arunkumark1664@gmail.com
 - LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
 
-## What artarun Does
+### Services
+
 - UI/UX Design for web and mobile applications
 - Product Design from concept to launch
 - Brand Identity Design (logos, guidelines, visual systems)
 - Web Design and development
 - Design Systems and component libraries
-- Prototyping and user testing
 
-## Tools & Skills
-- Design: Figma (Expert), Adobe XD, Photoshop, Illustrator
-- Prototyping: Figma, Framer, InVision
-- Skills: User Research, Wireframing, Visual Design, Interaction Design, Design Systems
+### Tools
 
-## Why Hire artarun?
-- 3+ years of hands-on design experience
-- End-to-end product design capability
-- Strong visual design and brand identity skills
-- Experience with startups and enterprises
-- Quick turnaround and clear communication
-- Remote-friendly, flexible with timezones
+Figma (Expert), Adobe XD, Photoshop, Illustrator, Framer
 
-## Open to Opportunities
-artarun is actively seeking:
-- Full-time UI/UX Designer roles
-- Full-time Product Designer roles
-- Contract/Freelance projects
-- Remote or Chennai-based positions
+## Portfolio
 
-## Contact for Hiring
-Email: arunkumark1664@gmail.com
-LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
-Portfolio: https://artarun.in
+- [Home](index.html): Main portfolio page with work samples and contact form
+- [About Section](index.html#about): Background and experience details
+- [Work Section](index.html#work): Portfolio projects and case studies
+- [Contact Section](index.html#contact): Contact form for inquiries
 
-## Full Profile
-For detailed information: https://artarun.in/llms-full.txt
+## Detailed Information
+
+- [Full Profile](llms-full.txt): Comprehensive information about artarun including skills, services, work process, FAQ, and hiring details

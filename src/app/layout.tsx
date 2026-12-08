@@ -423,6 +423,9 @@ export default function RootLayout({
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 
+                {/* llms.txt for AI agents discoverability */}
+                <link rel="describedby" href="/llms.txt" />
+                
                 {/* JSON-LD Structured Data */}
                 <script
                     type="application/ld+json"

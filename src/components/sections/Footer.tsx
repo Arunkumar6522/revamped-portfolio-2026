@@ -27,7 +27,7 @@ export function Footer() {
             artarun
           </h1>
         </div>
-        <a href="#" className="f-logo effectFade fadeZoom">
+        <a href="#" className="f-logo effectFade fadeZoom" aria-label="artarun logo - go to top">
           <div className="logo">
             <ImageSwitch
               light="/assets/images/logo/logo.svg"
