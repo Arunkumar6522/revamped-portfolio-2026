@@ -1,37 +1,26 @@
 # artarun
 
-> artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years of experience based in Chennai, India. Specializing in brand identity, user experience design, web design, and digital product design. Currently open to new opportunities.
+> artarun (Arun Kumar K) is a UI/UX Designer & Product Designer with 3+ years of experience based in Chennai, India. Currently open to new opportunities.
 
 Base URL: https://artarun.in/
 
+## About
+
+- [Full Profile](llms-full.txt): Complete information about artarun including skills, experience, services, FAQ, and hiring details
+
+## Contact
+
 - Name: Arun Kumar K
 - Brand: artarun
-- Role: UI/UX Designer, Product Designer, Web Designer
+- Role: UI/UX Designer, Product Designer
 - Experience: 3+ years
 - Location: Chennai, Tamil Nadu, India
-- Status: Open to opportunities (Full-time / Freelance / Contract)
 - Email: arunkumark1664@gmail.com
 - LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
-
-### Services
-
-- UI/UX Design for web and mobile applications
-- Product Design from concept to launch
-- Brand Identity Design (logos, guidelines, visual systems)
-- Web Design and development
-- Design Systems and component libraries
-
-### Tools
-
-Figma (Expert), Adobe XD, Photoshop, Illustrator, Framer
+- Status: Open to opportunities
 
 ## Portfolio
 
-- [Home](index.html): Main portfolio page with work samples and contact form
-- [About Section](index.html#about): Background and experience details
-- [Work Section](index.html#work): Portfolio projects and case studies
-- [Contact Section](index.html#contact): Contact form for inquiries
-
-## Detailed Information
-
-- [Full Profile](llms-full.txt): Comprehensive information about artarun including skills, services, work process, FAQ, and hiring details
+- [Home](https://artarun.in/): Main portfolio with work samples
+- [Work Section](https://artarun.in/#work): Portfolio projects and case studies
+- [Contact Form](https://artarun.in/#contact): Get in touch for projects

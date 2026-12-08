@@ -37,7 +37,7 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
       <ul className="nav-list">
         {navItems.map((item, i) => (
             <li  key={item.href + i} className="nav-item">
-              <a href={item.href} className="item-link scroll-link">
+              <a href={item.href} className="item-link scroll-link" aria-label={item.label}>
                 <i className={`icon ${item.icon}`} />
                 <p className="tool-tip text-caption">{item.label}</p>
               </a>
