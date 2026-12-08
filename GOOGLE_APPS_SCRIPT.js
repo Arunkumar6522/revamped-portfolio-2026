@@ -1,33 +1,46 @@
 /**
- * Google Apps Script for Portfolio Contact Form & Resume Downloads
+ * Google Apps Script for Arun Kumar K Portfolio
+ * Handles: Contact Form & Resume Downloads
  * 
- * SETUP INSTRUCTIONS:
+ * ============================================
+ * SETUP INSTRUCTIONS
+ * ============================================
+ * 
  * 1. Go to https://script.google.com
- * 2. Create a new project
+ * 2. Create a new project, name it "Artarun Portfolio Leads"
  * 3. Paste this entire code
  * 4. Click "Deploy" → "New deployment"
  * 5. Select "Web app"
  * 6. Set "Execute as" to "Me"
  * 7. Set "Who has access" to "Anyone"
  * 8. Click "Deploy" and copy the Web App URL
- * 9. Add URL to your .env.local: NEXT_PUBLIC_GOOGLE_SCRIPT_URL=your_url_here
+ * 9. Add URL to your .env.local:
+ *    NEXT_PUBLIC_GOOGLE_SCRIPT_URL=your_url_here
  * 
- * SPREADSHEET COLUMNS (will be auto-created):
+ * ============================================
+ * SPREADSHEET INFO
+ * ============================================
+ * 
+ * SPREADSHEET NAME: Artarun Portfolio Leads
+ * SHEET NAME: Leads
+ * 
+ * COLUMNS:
  * A: Timestamp
  * B: Name
  * C: Email
- * D: Phone
+ * D: Phone (Optional)
  * E: Company
- * F: Budget
- * G: Message
- * H: Source (Contact Form / Resume Download)
- * I: Status (for your tracking)
+ * F: Message
+ * G: Source (Contact Form / Resume Download)
+ * H: Status
+ * 
+ * ============================================
  */
 
 // Replace with your Google Sheet ID (from the URL)
 // Example: https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID_HERE/edit
 const SHEET_ID = 'YOUR_SHEET_ID_HERE';
-const SHEET_NAME = 'Contact Submissions';
+const SHEET_NAME = 'Leads';
 
 function doPost(e) {
   try {
@@ -39,7 +52,7 @@ function doPost(e) {
       spreadsheet = SpreadsheetApp.openById(SHEET_ID);
     } catch (error) {
       // If sheet doesn't exist, create one
-      spreadsheet = SpreadsheetApp.create('Portfolio Contact Form');
+      spreadsheet = SpreadsheetApp.create('Artarun Portfolio Leads');
       Logger.log('Created new spreadsheet: ' + spreadsheet.getUrl());
     }
     
@@ -48,19 +61,18 @@ function doPost(e) {
     if (!sheet) {
       sheet = spreadsheet.insertSheet(SHEET_NAME);
       // Add headers
-      sheet.getRange(1, 1, 1, 9).setValues([[
+      sheet.getRange(1, 1, 1, 8).setValues([[
         'Timestamp',
         'Name', 
         'Email',
         'Phone',
         'Company',
-        'Budget',
         'Message',
         'Source',
         'Status'
       ]]);
       // Format header row
-      sheet.getRange(1, 1, 1, 9)
+      sheet.getRange(1, 1, 1, 8)
         .setFontWeight('bold')
         .setBackground('#4285f4')
         .setFontColor('#ffffff');
@@ -72,10 +84,9 @@ function doPost(e) {
       sheet.setColumnWidth(3, 200); // Email
       sheet.setColumnWidth(4, 120); // Phone
       sheet.setColumnWidth(5, 150); // Company
-      sheet.setColumnWidth(6, 120); // Budget
-      sheet.setColumnWidth(7, 300); // Message
-      sheet.setColumnWidth(8, 120); // Source
-      sheet.setColumnWidth(9, 100); // Status
+      sheet.setColumnWidth(6, 300); // Message
+      sheet.setColumnWidth(7, 120); // Source
+      sheet.setColumnWidth(8, 100); // Status
     }
     
     // Format timestamp
@@ -90,13 +101,12 @@ function doPost(e) {
       data.email || '',
       data.phone || '',
       data.company || '',
-      data.budget || '',
       data.message || '',
       data.source || 'Contact Form',
-      'New' // Default status
+      'New'
     ]);
     
-    // Optional: Send email notification
+    // Send email notification
     sendEmailNotification(data);
     
     return ContentService
@@ -113,28 +123,41 @@ function doPost(e) {
 
 function doGet(e) {
   return ContentService
-    .createTextOutput(JSON.stringify({ status: 'OK', message: 'Contact form API is running' }))
+    .createTextOutput(JSON.stringify({ status: 'OK', message: 'Artarun Portfolio API is running' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
- * Optional: Send email notification when form is submitted
+ * Send email notification when form is submitted
  */
 function sendEmailNotification(data) {
-  const YOUR_EMAIL = 'arunkumark1664@gmail.com'; // Your email
+  const YOUR_EMAIL = 'arunkumark1664@gmail.com';
   
-  const subject = `New Portfolio Inquiry from ${data.name}`;
-  const body = `
+  const isResume = data.source === 'Resume Download';
+  const subject = isResume 
+    ? `📄 Resume Downloaded by ${data.name}`
+    : `📬 New Portfolio Inquiry from ${data.name}`;
+  
+  const body = isResume ? `
+Someone downloaded your resume!
+
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone || 'Not provided'}
+Company: ${data.company || 'Not specified'}
+
+---
+Submitted on: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+  ` : `
 New contact form submission:
 
 Name: ${data.name}
 Email: ${data.email}
 Phone: ${data.phone || 'Not provided'}
-Company: ${data.company || 'Not provided'}
-Budget: ${data.budget || 'Not specified'}
+Company: ${data.company || 'Not specified'}
 
 Message:
-${data.message}
+${data.message || 'No message'}
 
 ---
 Submitted on: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
@@ -158,8 +181,30 @@ function testSubmission() {
         email: 'test@example.com',
         phone: '9876543210',
         company: 'Test Company',
-        budget: '₹25,000 - ₹50,000',
-        message: 'This is a test message from the portfolio contact form.',
+        message: 'This is a test message.',
+        source: 'Contact Form',
+        timestamp: new Date().toISOString()
+      })
+    }
+  };
+  
+  const result = doPost(testData);
+  Logger.log(result.getContent());
+}
+
+/**
+ * Test resume download tracking
+ */
+function testResumeDownload() {
+  const testData = {
+    postData: {
+      contents: JSON.stringify({
+        name: 'HR Manager',
+        email: 'hr@company.com',
+        phone: '',
+        company: 'Infosys',
+        message: '',
+        source: 'Resume Download',
         timestamp: new Date().toISOString()
       })
     }

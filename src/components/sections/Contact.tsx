@@ -21,23 +21,21 @@ export function Contact() {
       email: formData.get("email") as string,
       phone: formData.get("phone") as string,
       company: formData.get("company") as string,
-      budget: formData.get("budget") as string,
       message: formData.get("message") as string,
+      source: "Contact Form",
       timestamp: new Date().toISOString(),
     };
 
     try {
-      // Replace YOUR_SCRIPT_URL with your Google Apps Script Web App URL
       const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || "";
       
       if (!SCRIPT_URL) {
-        // Demo mode - just show success
         setSubmitted(true);
         setLoading(false);
         return;
       }
 
-      const response = await fetch(SCRIPT_URL, {
+      await fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: {
@@ -84,19 +82,10 @@ export function Contact() {
             <input type="email" name="email" id="email" placeholder="Email Address *" required suppressHydrationWarning />
           </fieldset>
           <fieldset className="field-ip">
-            <input type="tel" name="phone" id="phone" placeholder="Phone Number" />
+            <input type="tel" name="phone" id="phone" placeholder="Phone Number (Optional)" />
           </fieldset>
           <fieldset className="field-ip">
             <input type="text" name="company" id="company" placeholder="Company / Organization" />
-          </fieldset>
-          <fieldset className="field-ip">
-            <select name="budget" id="budget" style={{ width: "100%", padding: "12px 16px", border: "1px solid var(--black-8)", borderRadius: 8, background: "var(--white)", color: "var(--black-72)" }}>
-              <option value="">Select Budget Range</option>
-              <option value="< ₹25,000">Less than ₹25,000</option>
-              <option value="₹25,000 - ₹50,000">₹25,000 - ₹50,000</option>
-              <option value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</option>
-              <option value="> ₹1,00,000">More than ₹1,00,000</option>
-            </select>
           </fieldset>
           <fieldset className="field-ip" style={{ gridColumn: "1 / -1" }}>
             <textarea 
