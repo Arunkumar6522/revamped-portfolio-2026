@@ -1,46 +1,33 @@
-# robots.txt for artarun.in
-# Arun Kumar K - UI/UX Designer Portfolio
+# artarun.in - Arun Kumar K Portfolio
+# UI/UX Designer & Product Designer
 
 User-agent: *
-Allow: /
-
-# Allow AI crawlers for GEO (Generative Engine Optimization)
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Anthropic-AI
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
-User-agent: Cohere-AI
 Allow: /
 
 # Sitemap location
 Sitemap: https://artarun.in/sitemap.xml
 
-# LLM-readable content for AI search engines
+# Key pages for indexing
+# Homepage: https://artarun.in/
+# About: https://artarun.in/about
+# Portfolio: https://artarun.in/portfolio
+# Services: https://artarun.in/services
+# Contact: https://artarun.in/contact
+# Resume: https://artarun.in/resume
+
+# AI Agent Discovery
 # llms.txt: https://artarun.in/llms.txt
 # llms-full.txt: https://artarun.in/llms-full.txt
 
-# Canonical host
-Host: https://artarun.in
+# Crawl-delay (optional, respectful crawling)
+Crawl-delay: 1
+
+# Disallow internal/system paths
+Disallow: /_next/
+Disallow: /api/
+
+# Allow static assets
+Allow: /assets/
+Allow: /favicon.ico
+Allow: /apple-touch-icon.png
+Allow: /og-image.png

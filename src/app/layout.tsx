@@ -364,7 +364,7 @@ const faqSchema = {
     ],
 };
 
-// Breadcrumb Schema
+// Breadcrumb Schema - Updated with dedicated pages
 const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -379,19 +379,123 @@ const breadcrumbSchema = {
             "@type": "ListItem",
             position: 2,
             name: "About",
-            item: "https://artarun.in/#about",
+            item: "https://artarun.in/about",
         },
         {
             "@type": "ListItem",
             position: 3,
-            name: "Work",
-            item: "https://artarun.in/#work",
+            name: "Portfolio",
+            item: "https://artarun.in/portfolio",
         },
         {
             "@type": "ListItem",
             position: 4,
+            name: "Services",
+            item: "https://artarun.in/services",
+        },
+        {
+            "@type": "ListItem",
+            position: 5,
             name: "Contact",
-            item: "https://artarun.in/#contact",
+            item: "https://artarun.in/contact",
+        },
+        {
+            "@type": "ListItem",
+            position: 6,
+            name: "Resume",
+            item: "https://artarun.in/resume",
+        },
+    ],
+};
+
+// SiteNavigationElement Schema - Helps Google understand site structure for sitelinks
+const navigationSchema = {
+    "@context": "https://schema.org",
+    "@type": "SiteNavigationElement",
+    "@id": "https://artarun.in/#navigation",
+    name: "Main Navigation",
+    hasPart: [
+        {
+            "@type": "WebPage",
+            "@id": "https://artarun.in/",
+            name: "Home",
+            url: "https://artarun.in/",
+            description: "artarun portfolio homepage - UI/UX Designer",
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://artarun.in/about",
+            name: "About",
+            url: "https://artarun.in/about",
+            description: "About Arun Kumar K - Background, experience, and qualifications",
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://artarun.in/portfolio",
+            name: "Portfolio",
+            url: "https://artarun.in/portfolio",
+            description: "UI/UX Design portfolio and case studies",
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://artarun.in/services",
+            name: "Services",
+            url: "https://artarun.in/services",
+            description: "UI/UX Design, Product Design, and Brand Identity services",
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://artarun.in/contact",
+            name: "Contact",
+            url: "https://artarun.in/contact",
+            description: "Contact artarun for projects or job opportunities",
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://artarun.in/resume",
+            name: "Resume",
+            url: "https://artarun.in/resume",
+            description: "Download Arun Kumar K's CV/Resume",
+        },
+    ],
+};
+
+// ItemList Schema - For potential search carousel
+const pageListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "https://artarun.in/#pagelist",
+    name: "artarun Portfolio Pages",
+    itemListElement: [
+        {
+            "@type": "ListItem",
+            position: 1,
+            url: "https://artarun.in/about",
+            name: "About artarun",
+        },
+        {
+            "@type": "ListItem",
+            position: 2,
+            url: "https://artarun.in/portfolio",
+            name: "Portfolio",
+        },
+        {
+            "@type": "ListItem",
+            position: 3,
+            url: "https://artarun.in/services",
+            name: "Services",
+        },
+        {
+            "@type": "ListItem",
+            position: 4,
+            url: "https://artarun.in/contact",
+            name: "Contact",
+        },
+        {
+            "@type": "ListItem",
+            position: 5,
+            url: "https://artarun.in/resume",
+            name: "Resume",
         },
     ],
 };
@@ -437,6 +541,8 @@ export default function RootLayout({
                             serviceSchema,
                             faqSchema,
                             breadcrumbSchema,
+                            navigationSchema,
+                            pageListSchema,
                         ]),
                     }}
                 />

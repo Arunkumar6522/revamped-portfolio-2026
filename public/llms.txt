@@ -19,8 +19,15 @@ Base URL: https://artarun.in/
 - LinkedIn: https://www.linkedin.com/in/arun-kumar-2661b01ba/
 - Status: Open to opportunities
 
-## Portfolio
+## Pages
 
-- [Home](https://artarun.in/): Main portfolio with work samples
-- [Work Section](https://artarun.in/#work): Portfolio projects and case studies
-- [Contact Form](https://artarun.in/#contact): Get in touch for projects
+- [Home](https://artarun.in/): Main portfolio with featured work
+- [About](https://artarun.in/about): Background, experience, and qualifications
+- [Portfolio](https://artarun.in/portfolio): Complete work samples and case studies
+- [Services](https://artarun.in/services): UI/UX Design services offered
+- [Contact](https://artarun.in/contact): Get in touch for projects or hiring
+- [Resume](https://artarun.in/resume): Download CV/Resume
+
+## Keywords
+
+artarun, Arun Kumar K, UI/UX Designer, Product Designer, Chennai designer, hire UI designer, freelance UX designer, brand identity, web design, Figma expert, design portfolio
