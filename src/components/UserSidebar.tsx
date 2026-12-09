@@ -81,7 +81,7 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                         {/* Front - Original Image */}
                         <div className="image" style={{ position: "relative" }}>
                             <img
-                                src="/assets/images/avatar/Clean-Hairline Portrait with Purple Accents.png"
+                                src="/assets/images/avatar/hero-portrait.png"
                                 alt={`${profile.name} - ${profile.duty}`}
                                 style={{
                                     width: "100%",
@@ -119,7 +119,7 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                                 height: "42%",
                             }}>
                                 <img
-                                    src="/assets/images/avatar/Clean-Hairline Portrait with Purple Accents.png"
+                                    src="/assets/images/avatar/hero-portrait.png"
                                     alt="About Me"
                                     style={{
                                         width: "100%",
