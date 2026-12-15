@@ -8,3 +8,37 @@
 @use "../../public/assets/css/odometer.min.css";
 @use "../../public/assets/css/styles.css";
 @use "../../public/assets/scss/app.scss";
+
+/* View Transition API for smooth theme switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 999;
+}
+
+[data-theme="dark"]::view-transition-old(root) {
+  z-index: 999;
+}
+
+[data-theme="dark"]::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Smooth theme transition fallback */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Prevent flash during theme change */
+html.disable-transitions,
+html.disable-transitions * {
+  transition: none !important;
+}
